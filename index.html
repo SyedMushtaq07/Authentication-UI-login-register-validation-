@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopArc</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ══ AUTH SCREEN ══ -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">ShopArc</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="auth-form active" id="loginForm" novalidate>
+        <div class="field-wrap">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+          <span class="field-err" id="loginEmailErr"></span>
+        </div>
+        <div class="field-wrap">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="loginPw" placeholder="Your password" autocomplete="current-password"/>
+            <button type="button" class="pw-toggle" data-target="loginPw">👁</button>
+          </div>
+          <span class="field-err" id="loginPwErr"></span>
+        </div>
+        <div class="auth-row">
+          <label class="check-label">
+            <input type="checkbox" id="rememberMe"/> Remember me
+          </label>
+          <span class="forgot-link">Forgot password?</span>
+        </div>
+        <div class="field-err form-err" id="loginFormErr"></div>
+        <button type="submit" class="btn-auth" id="loginBtn">
+          <span class="btn-label">Sign In</span>
+          <span class="btn-loader hidden">⟳</span>
+        </button>
+        <p class="auth-hint">Demo: use any email + password (6+ chars)</p>
+      </form>
+
+      <!-- REGISTER -->
+      <form class="auth-form" id="registerForm" novalidate>
+        <div class="field-row2">
+          <div class="field-wrap">
+            <label>First Name</label>
+            <input type="text" id="regFirst" placeholder="Jane" autocomplete="given-name"/>
+            <span class="field-err" id="regFirstErr"></span>
+          </div>
+          <div class="field-wrap">
+            <label>Last Name</label>
+            <input type="text" id="regLast" placeholder="Doe" autocomplete="family-name"/>
+            <span class="field-err" id="regLastErr"></span>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email"/>
+          <span class="field-err" id="regEmailErr"></span>
+        </div>
+        <div class="field-wrap">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="regPw" placeholder="Min 6 characters" autocomplete="new-password"/>
+            <button type="button" class="pw-toggle" data-target="regPw">👁</button>
+          </div>
+          <div class="pw-strength" id="pwStrength">
+            <div class="strength-bar"><span id="strengthFill"></span></div>
+            <span id="strengthLabel"></span>
+          </div>
+          <span class="field-err" id="regPwErr"></span>
+        </div>
+        <div class="field-wrap">
+          <label>Confirm Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="regPwConf" placeholder="Repeat password" autocomplete="new-password"/>
+            <button type="button" class="pw-toggle" data-target="regPwConf">👁</button>
+          </div>
+          <span class="field-err" id="regPwConfErr"></span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" id="agreeTerms"/>
+          I agree to the <span class="link">Terms &amp; Privacy Policy</span>
+        </label>
+        <span class="field-err" id="agreeErr"></span>
+        <div class="field-err form-err" id="regFormErr"></div>
+        <button type="submit" class="btn-auth" id="registerBtn">
+          <span class="btn-label">Create Account</span>
+          <span class="btn-loader hidden">⟳</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══ SHOP SCREEN ══ -->
+  <div class="shop-screen hidden" id="shopScreen">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <span class="brand-icon">◈</span>
+          <span class="brand-name">ShopArc</span>
+        </div>
+        <div class="nav-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchBar" placeholder="Search products…"/>
+        </div>
+        <div class="nav-right">
+          <span class="nav-user" id="navUser"></span>
+          <button class="cart-btn" id="cartBtn">
+            🛒 Cart
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="logout-btn" id="logoutBtn" title="Logout">⏻</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SHOP BODY -->
+    <div class="shop-body">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="filters" id="filterPanel">
+        <div class="filter-header">
+          <span class="filter-title">Filters</span>
+          <button class="clear-filters" id="clearFilters">Clear all</button>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-group">
+          <p class="filter-label">Category</p>
+          <div class="filter-options" id="catOptions"></div>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-group">
+          <p class="filter-label">Price Range</p>
+          <div class="price-range">
+            <input type="range" id="priceRange" min="0" max="500" value="500" step="10"/>
+            <div class="price-labels">
+              <span>$0</span>
+              <span id="priceVal">$500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating -->
+        <div class="filter-group">
+          <p class="filter-label">Min Rating</p>
+          <div class="star-filter" id="starFilter">
+            <button class="star-btn active" data-stars="0">All</button>
+            <button class="star-btn" data-stars="3">3★+</button>
+            <button class="star-btn" data-stars="4">4★+</button>
+            <button class="star-btn" data-stars="4.5">4.5★+</button>
+          </div>
+        </div>
+
+        <!-- Sort -->
+        <div class="filter-group">
+          <p class="filter-label">Sort By</p>
+          <select class="filter-select" id="sortSelect">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- PRODUCT GRID -->
+      <div class="products-area">
+        <div class="products-bar">
+          <span class="results-count" id="resultsCount"></span>
+          <button class="filter-toggle" id="filterToggle">⚙ Filters</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="no-results hidden" id="noResults">
+          <span>🔍</span>
+          <p>No products match your filters</p>
+          <button class="btn-sm" id="resetAllBtn">Reset Filters</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ CART DRAWER ══ -->
+  <div class="cart-overlay hidden" id="cartOverlay"></div>
+  <div class="cart-drawer hidden" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your Cart <span class="cart-badge-lg" id="cartBadgeLg">0</span></h2>
+      <button class="drawer-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-totals">
+        <div class="total-row"><span>Subtotal</span><span id="cartSubtotal"></span></div>
+        <div class="total-row"><span>Shipping</span><span class="free">FREE</span></div>
+        <div class="total-row total-bold"><span>Total</span><span id="cartTotal"></span></div>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">Checkout →</button>
+    </div>
+    <div class="cart-empty" id="cartEmpty">
+      <span>🛒</span>
+      <p>Your cart is empty</p>
+      <button class="btn-sm" id="continueShopping">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
